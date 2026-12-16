@@ -42,7 +42,7 @@ function App() {
 
       <main id="home" className="min-h-screen">
 
-        <section className="max-w-7xl mx-auto px-6 md:pl-16 lg:pl-24 py-16 md:py-20 grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+        <section className="max-w-7xl mx-auto px-6 md:pl-16 lg:pl-24 py-16 md:py-10 grid grid-cols-1 md:grid-cols-2 items-center gap-12">
           {/* Left Hero Content */}
           <div className="space-y-6">
 
@@ -59,20 +59,15 @@ function App() {
             </h2>
 
             <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl">
-              I'm a passionate Frontend Developer and pursuing 4th year Computer Science & Engineering student who loves creating modern, responsive, and user-friendly web applications.
+              I'm a passionate Frontend Developer and a 4th-year Computer Science & Engineering student who enjoys building modern, responsive, and user-friendly web applications. I work with HTML, CSS, JavaScript, React.js, and Tailwind CSS, along with Git, GitHub, and Vercel.
 
-              I have experience with HTML, CSS, JavaScript, React.js, and Tailwind CSS, along with Git, GitHub, and Vercel. I enjoy transforming creative ideas into attractive digital experiences through clean code and thoughtful design.
-
-              I've built projects like a Currency Converter, Tic Tac Toe, and Amazon Clone, which have helped me strengthen my development skills and practical knowledge.
-
-              I'm always eager to learn new technologies, solve problems, and improve my abilities. My goal is to become a skilled Frontend Developer and build meaningful digital experiences that combine creativity, functionality, and simplicity.
-            </p>
+              I love turning creative ideas into engaging digital experiences through clean code and thoughtful design. I've built projects like a Currency Converter, Tic Tac Toe, and Amazon Clone, strengthening my practical development skills. I'm always eager to learn new technologies, solve problems, and grow as a Frontend Developer.       </p>
 
             {/* Buttons */}
             <div className="flex flex-wrap gap-4 pt-4">
 
               <a
-                href="/resume.pdf"
+                href="/imtiyazmondalresume.pdf"
                 download
                 className="px-6 py-3 rounded-lg bg-[#A5A0FF] text-[#101116] font-semibold hover:bg-[#9189f5] transition duration-300"
               >
@@ -402,7 +397,7 @@ function App() {
                     </p>
 
                     <p className="text-sm text-gray-400 mt-1">
-                      3rd Year | CGPA: 7.74/10
+                      4th Year | CGPA: 7.74/10
                     </p>
                   </div>
                 </div>
@@ -447,7 +442,7 @@ function App() {
         </section>
 
 
-        {/* Contact Section */}
+        
 
 
 
