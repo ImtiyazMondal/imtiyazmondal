@@ -59,10 +59,13 @@ function App() {
             </h2>
 
             <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl">
-              I build modern, responsive and user-friendly web
-              experiences using HTML, CSS, JavaScript, React
-              and Tailwind CSS. I enjoy learning new technologies
-              and turning creative ideas into reality.
+              I'm a passionate Frontend Developer and pursuing 4th year Computer Science & Engineering student who loves creating modern, responsive, and user-friendly web applications.
+
+              I have experience with HTML, CSS, JavaScript, React.js, and Tailwind CSS, along with Git, GitHub, and Vercel. I enjoy transforming creative ideas into attractive digital experiences through clean code and thoughtful design.
+
+              I've built projects like a Currency Converter, Tic Tac Toe, and Amazon Clone, which have helped me strengthen my development skills and practical knowledge.
+
+              I'm always eager to learn new technologies, solve problems, and improve my abilities. My goal is to become a skilled Frontend Developer and build meaningful digital experiences that combine creativity, functionality, and simplicity.
             </p>
 
             {/* Buttons */}
@@ -227,7 +230,7 @@ function App() {
         {/*-------------------------- Projects Section -----------------------------*/}
 
 
-      
+
         <section
           id="projects"
           className={`py-20 px-6 ${darkMode ? "bg-[#101116] text-white" : "bg-gray-50 text-gray-900"
@@ -353,282 +356,272 @@ function App() {
         </section>
 
 
-{/* --------------------------Education Section ------------------------*/}
+        {/* --------------------------Education Section ------------------------*/}
 
 
-{/* Education Section */}
-<section
-  id="education"
-  className={`py-20 px-6 ${
-    darkMode ? "bg-[#101116] text-white" : "bg-[#f5f5f7] text-gray-900"
-  }`}
->
-  <div className="max-w-6xl mx-auto">
-
-    <div className="text-center mb-10">
-      <p className="text-sm tracking-[4px] text-[#A5A0FF] font-semibold">
-        MY QUALIFICATIONS
-      </p>
-      <h2 className="text-3xl md:text-4xl font-bold mt-3">
-        Education
-      </h2>
-    </div>
-
-    {/* Apple Style Card */}
-    <div
-      className={`w-full md:w-[70%] mx-auto rounded-[28px] p-7 md:p-9
-      border shadow-xl transition-all duration-300 hover:-translate-y-1
-      ${
-        darkMode
-          ? "bg-[#1c1c22]/90 border-white/10 shadow-black/20"
-          : "bg-white/90 border-white shadow-gray-200/70"
-      }`}
-    >
-
-      <div className="space-y-7">
-
-        {/* Graduation */}
-        <div className="flex gap-4 items-start">
-          <FaCheckCircle className="text-[#A5A0FF] text-xl mt-1 shrink-0" />
-
-          <div>
-            <h3 className="text-lg md:text-xl font-semibold tracking-tight">
-              B.Tech in Computer Science & Engineering
-            </h3>
-
-            <p className="text-[#A5A0FF] mt-1 font-medium">
-              Greater Kolkata College Of Engineering & Management ,MAKAUT
-            </p>
-
-            <p className="text-sm text-gray-400 mt-1">
-             3rd Year | CGPA: 7.74/10
-            </p>
-          </div>
-        </div>
-
-        <div className={`h-px ${
-          darkMode ? "bg-white/10" : "bg-gray-200"
-        }`} />
-
-        {/* Secondary */}
-        <div className="flex gap-4 items-start">
-          <FaCheckCircle className="text-[#A5A0FF] text-xl mt-1 shrink-0" />
-
-          <div>
-            <h3 className="font-semibold text-base md:text-lg">
-              Secondary Education
-            </h3>
-            <p className="text-sm text-gray-400 mt-1">
-              WBBSE (2021) · Marks: 80%
-            </p>
-          </div>
-        </div>
-
-        <div className={`h-px ${
-          darkMode ? "bg-white/10" : "bg-gray-200"
-        }`} />
-
-        {/* Higher Secondary */}
-        <div className="flex gap-4 items-start">
-          <FaCheckCircle className="text-[#A5A0FF] text-xl mt-1 shrink-0" />
-
-          <div>
-            <h3 className="font-semibold text-base md:text-lg">
-              Higher Secondary Education
-            </h3>
-            <p className="text-sm text-gray-400 mt-1">
-              WBCHSE (2023) · Marks: 63.5%
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-
-{/* Contact Section */}
-
-
-
-{/* Contact Section */}
-<section
-  id="contact"
-  className={`py-16 px-6 ${
-    darkMode ? "bg-[#101116] text-white" : "bg-[#f5f5f7] text-gray-900"
-  }`}
->
-  <div className="max-w-6xl mx-auto">
-
-    {/* Section Heading */}
-    <div className="text-center mb-8">
-      <p className="text-sm tracking-[4px] text-[#A5A0FF] font-semibold">
-        GET IN TOUCH
-      </p>
-      <h2 className="text-3xl md:text-4xl font-bold mt-2">
-        Contact Me
-      </h2>
-    </div>
-
-    {/* Contact Card */}
-    <div
-      className={`w-full md:w-[70%] mx-auto rounded-[28px] p-5 md:p-6
-        border shadow-xl transition-all duration-300
-        ${
-          darkMode
-            ? "bg-[#1c1c22] border-white/10 shadow-black/20"
-            : "bg-white border-gray-200 shadow-gray-200/70"
-        }`}
-    >
-
-      {/* Introduction */}
-      <div className="mb-4">
-        <p className="text-xs tracking-[3px] text-[#A5A0FF] font-semibold mb-2">
-          LET'S TALK
-        </p>
-
-        <h3 className="text-xl md:text-2xl font-bold mb-2">
-          Have something in mind?
-        </h3>
-
-        <p className="text-sm text-gray-400 leading-relaxed">
-          Have a project, an opportunity, or just want to say hello?
-          I'm always available to connect and discuss new ideas.
-          Feel free to drop me a message!
-        </p>
-      </div>
-
-      {/* Contact Form */}
-      <form
-        action="mailto:mondalimtiyaz125@gmail.com"
-        method="POST"
-        encType="text/plain"
-        className="w-full space-y-3 text-left"
-      >
-
-        {/* Name */}
-        <div>
-          <label className="block text-sm font-semibold mb-2">
-            Your name
-          </label>
-
-          <input
-            type="text"
-            name="Name"
-            placeholder="How should I call you?"
-            required
-            className={`w-full px-4 py-2.5 rounded-xl border outline-none transition
-              ${
-                darkMode
-                  ? "bg-[#111216] border-gray-700 text-white placeholder-gray-500 focus:border-[#A5A0FF]"
-                  : "bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-[#A5A0FF]"
-              }`}
-          />
-        </div>
-
-        {/* Email */}
-        <div>
-          <label className="block text-sm font-semibold mb-2">
-            Email address
-          </label>
-
-          <input
-            type="email"
-            name="Email"
-            placeholder="you@example.com"
-            required
-            className={`w-full px-4 py-2.5 rounded-xl border outline-none transition
-              ${
-                darkMode
-                  ? "bg-[#111216] border-gray-700 text-white placeholder-gray-500 focus:border-[#A5A0FF]"
-                  : "bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-[#A5A0FF]"
-              }`}
-          />
-        </div>
-
-        {/* Message */}
-        <div>
-          <label className="block text-sm font-semibold mb-2">
-            What's on your mind?
-          </label>
-
-          <textarea
-            name="Message"
-            rows="2"
-            placeholder="Tell me a little about your idea..."
-            required
-            className={`w-full px-4 py-2.5 rounded-xl border outline-none resize-none transition
-              ${
-                darkMode
-                  ? "bg-[#111216] border-gray-700 text-white placeholder-gray-500 focus:border-[#A5A0FF]"
-                  : "bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-[#A5A0FF]"
-              }`}
-          />
-        </div>
-
-        {/* Send Button */}
-        <button
-          type="submit"
-          className="w-full py-2.5 rounded-xl bg-[#A5A0FF] text-gray-950 font-semibold hover:bg-[#918aff] transition duration-300"
+        {/* Education Section */}
+        <section
+          id="education"
+          className={`py-20 px-6 ${darkMode ? "bg-[#101116] text-white" : "bg-[#f5f5f7] text-gray-900"
+            }`}
         >
-          Send Message <FaEnvelope className="inline ml-2" />
-        </button>
+          <div className="max-w-6xl mx-auto">
 
-      </form>
-    </div>
-  </div>
-</section>
+            <div className="text-center mb-10">
+              <p className="text-sm tracking-[4px] text-[#A5A0FF] font-semibold">
+                MY QUALIFICATIONS
+              </p>
+              <h2 className="text-3xl md:text-4xl font-bold mt-3">
+                Education
+              </h2>
+            </div>
+
+            {/* Apple Style Card */}
+            <div
+              className={`w-full md:w-[70%] mx-auto rounded-[28px] p-7 md:p-9
+      border shadow-xl transition-all duration-300 hover:-translate-y-1
+      ${darkMode
+                  ? "bg-[#1c1c22]/90 border-white/10 shadow-black/20"
+                  : "bg-white/90 border-white shadow-gray-200/70"
+                }`}
+            >
+
+              <div className="space-y-7">
+
+                {/* Graduation */}
+                <div className="flex gap-4 items-start">
+                  <FaCheckCircle className="text-[#A5A0FF] text-xl mt-1 shrink-0" />
+
+                  <div>
+                    <h3 className="text-lg md:text-xl font-semibold tracking-tight">
+                      B.Tech in Computer Science & Engineering
+                    </h3>
+
+                    <p className="text-[#A5A0FF] mt-1 font-medium">
+                      Greater Kolkata College Of Engineering & Management ,MAKAUT
+                    </p>
+
+                    <p className="text-sm text-gray-400 mt-1">
+                      3rd Year | CGPA: 7.74/10
+                    </p>
+                  </div>
+                </div>
+
+                <div className={`h-px ${darkMode ? "bg-white/10" : "bg-gray-200"
+                  }`} />
+
+                {/* Secondary */}
+                <div className="flex gap-4 items-start">
+                  <FaCheckCircle className="text-[#A5A0FF] text-xl mt-1 shrink-0" />
+
+                  <div>
+                    <h3 className="font-semibold text-base md:text-lg">
+                      Secondary Education
+                    </h3>
+                    <p className="text-sm text-gray-400 mt-1">
+                      WBBSE (2021) · Marks: 80%
+                    </p>
+                  </div>
+                </div>
+
+                <div className={`h-px ${darkMode ? "bg-white/10" : "bg-gray-200"
+                  }`} />
+
+                {/* Higher Secondary */}
+                <div className="flex gap-4 items-start">
+                  <FaCheckCircle className="text-[#A5A0FF] text-xl mt-1 shrink-0" />
+
+                  <div>
+                    <h3 className="font-semibold text-base md:text-lg">
+                      Higher Secondary Education
+                    </h3>
+                    <p className="text-sm text-gray-400 mt-1">
+                      WBCHSE (2023) · Marks: 63.5%
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        {/* Contact Section */}
+
+
+
+        {/* Contact Section */}
+        <section
+          id="contact"
+          className={`py-16 px-6 ${darkMode ? "bg-[#101116] text-white" : "bg-[#f5f5f7] text-gray-900"
+            }`}
+        >
+          <div className="max-w-6xl mx-auto">
+
+            {/* Section Heading */}
+            <div className="text-center mb-8">
+              <p className="text-sm tracking-[4px] text-[#A5A0FF] font-semibold">
+                GET IN TOUCH
+              </p>
+              <h2 className="text-3xl md:text-4xl font-bold mt-2">
+                Contact Me
+              </h2>
+            </div>
+
+            {/* Contact Card */}
+            <div
+              className={`w-full md:w-[70%] mx-auto rounded-[28px] p-5 md:p-6
+        border shadow-xl transition-all duration-300
+        ${darkMode
+                  ? "bg-[#1c1c22] border-white/10 shadow-black/20"
+                  : "bg-white border-gray-200 shadow-gray-200/70"
+                }`}
+            >
+
+              {/* Introduction */}
+              <div className="mb-4">
+                <p className="text-xs tracking-[3px] text-[#A5A0FF] font-semibold mb-2">
+                  LET'S TALK
+                </p>
+
+                <h3 className="text-xl md:text-2xl font-bold mb-2">
+                  Have something in mind?
+                </h3>
+
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  Have a project, an opportunity, or just want to say hello?
+                  I'm always available to connect and discuss new ideas.
+                  Feel free to drop me a message!
+                </p>
+              </div>
+
+              {/* Contact Form */}
+              <form
+                action="mailto:mondalimtiyaz125@gmail.com"
+                method="POST"
+                encType="text/plain"
+                className="w-full space-y-3 text-left"
+              >
+
+                {/* Name */}
+                <div>
+                  <label className="block text-sm font-semibold mb-2">
+                    Your name
+                  </label>
+
+                  <input
+                    type="text"
+                    name="Name"
+                    placeholder="How should I call you?"
+                    required
+                    className={`w-full px-4 py-2.5 rounded-xl border outline-none transition
+              ${darkMode
+                        ? "bg-[#111216] border-gray-700 text-white placeholder-gray-500 focus:border-[#A5A0FF]"
+                        : "bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-[#A5A0FF]"
+                      }`}
+                  />
+                </div>
+
+                {/* Email */}
+                <div>
+                  <label className="block text-sm font-semibold mb-2">
+                    Email address
+                  </label>
+
+                  <input
+                    type="email"
+                    name="Email"
+                    placeholder="you@example.com"
+                    required
+                    className={`w-full px-4 py-2.5 rounded-xl border outline-none transition
+              ${darkMode
+                        ? "bg-[#111216] border-gray-700 text-white placeholder-gray-500 focus:border-[#A5A0FF]"
+                        : "bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-[#A5A0FF]"
+                      }`}
+                  />
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label className="block text-sm font-semibold mb-2">
+                    What's on your mind?
+                  </label>
+
+                  <textarea
+                    name="Message"
+                    rows="2"
+                    placeholder="Tell me a little about your idea..."
+                    required
+                    className={`w-full px-4 py-2.5 rounded-xl border outline-none resize-none transition
+              ${darkMode
+                        ? "bg-[#111216] border-gray-700 text-white placeholder-gray-500 focus:border-[#A5A0FF]"
+                        : "bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-[#A5A0FF]"
+                      }`}
+                  />
+                </div>
+
+                {/* Send Button */}
+                <button
+                  type="submit"
+                  className="w-full py-2.5 rounded-xl bg-[#A5A0FF] text-gray-950 font-semibold hover:bg-[#918aff] transition duration-300"
+                >
+                  Send Message <FaEnvelope className="inline ml-2" />
+                </button>
+
+              </form>
+            </div>
+          </div>
+        </section>
 
       </main>
 
 
 
-{/* Footer */}
-<footer
-  className={`border-t px-6 py-8 text-center ${
-    darkMode
-      ? "bg-[#101116] border-gray-800 text-gray-400"
-      : "bg-[#f5f5f7] border-gray-200 text-gray-500"
-  }`}
->
-  <h3 className="text-xl font-bold text-[#A5A0FF] mb-2">
-    Imtiyaz Mondal
-  </h3>
+      {/* Footer */}
+      <footer
+        className={`border-t px-6 py-8 text-center ${darkMode
+          ? "bg-[#101116] border-gray-800 text-gray-400"
+          : "bg-[#f5f5f7] border-gray-200 text-gray-500"
+          }`}
+      >
+        <h3 className="text-xl font-bold text-[#A5A0FF] mb-2">
+          Imtiyaz Mondal
+        </h3>
 
-  <p className="text-sm mb-4">
-    Frontend Developer | Building ideas into reality.
-  </p>
+        <p className="text-sm mb-4">
+          Frontend Developer | Building ideas into reality.
+        </p>
 
-  <div className="flex justify-center gap-5 mb-5">
-    <a
-      href="https://github.com/ImtiyazMondal"
-      target="_blank"
-      rel="noreferrer"
-      className="hover:text-[#A5A0FF] transition"
-    >
-      <FaGithub size={21} />
-    </a>
+        <div className="flex justify-center gap-5 mb-5">
+          <a
+            href="https://github.com/ImtiyazMondal"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-[#A5A0FF] transition"
+          >
+            <FaGithub size={21} />
+          </a>
 
-    <a
-      href="https://www.linkedin.com/in/imtiyaz07"
-      target="_blank"
-      rel="noreferrer"
-      className="hover:text-[#A5A0FF] transition"
-    >
-      <FaLinkedin size={21} />
-    </a>
-  </div>
+          <a
+            href="https://www.linkedin.com/in/imtiyaz07"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-[#A5A0FF] transition"
+          >
+            <FaLinkedin size={21} />
+          </a>
+        </div>
 
-  <div className="border-t border-gray-700/30 pt-5">
-    <p className="text-xs">
-      © {new Date().getFullYear()} Imtiyaz Mondal. All rights reserved.
-    </p>
-    <p className="text-xs mt-2">
-      Designed & Built with React and Tailwind CSS.
-    </p>
-  </div>
-</footer>
+        <div className="border-t border-gray-700/30 pt-5">
+          <p className="text-xs">
+            © {new Date().getFullYear()} Imtiyaz Mondal. All rights reserved.
+          </p>
+          <p className="text-xs mt-2">
+            Designed & Built with React and Tailwind CSS.
+          </p>
+        </div>
+      </footer>
 
     </div>
   );
