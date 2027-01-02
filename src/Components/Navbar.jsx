@@ -1,58 +1,97 @@
-
 import React, { useState } from 'react'
 
-function Navbar({ darkMode, toggleTheme }) {
+function Navbar({ darkMode, toggleTheme, activeSection = "home", scrollProgress = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Education", href: "#education" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "#home", id: "home" },
+    { name: "Skills", href: "#skills", id: "skills" },
+    { name: "Projects", href: "#projects", id: "projects" },
+    { name: "Education", href: "#education", id: "education" },
+    { name: "Contact", href: "#contact", id: "contact" },
   ]
+
+  const isScrolled = scrollProgress > 1;
 
   return (
     <nav
-      className={`w-full px-6 md:px-12 py-5 border-b transition-colors duration-300 ${
+      className={`sticky top-0 z-50 w-full px-6 md:px-12 py-4 border-b backdrop-blur-xl transition-all duration-300 ${
         darkMode
-          ? "bg-[#101116] border-white/10 text-white"
-          : "bg-white border-gray-200 text-gray-900"
+          ? isScrolled
+            ? "bg-[#101116]/90 border-white/15 text-white shadow-lg shadow-black/25"
+            : "bg-[#101116]/75 border-white/10 text-white"
+          : isScrolled
+            ? "bg-white/90 border-gray-200 text-gray-900 shadow-md shadow-gray-200/60"
+            : "bg-white/75 border-gray-200/70 text-gray-900 shadow-sm shadow-gray-200/30"
       }`}
     >
+      {/* Top Scroll Progress Line */}
+      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-[#A5A0FF] via-indigo-400 to-cyan-400 transition-[width] duration-150 ease-out"
+          style={{ width: `${Math.min(100, Math.max(0, scrollProgress))}%` }}
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto flex items-center justify-between">
 
         {/* Logo */}
-        <a href="#home">
-          <span className="bg-[#A5A0FF]/15 text-3xl text-teal-500 px-3 py-1.5 rounded-xl font-bold">
+        <a
+          href="#home"
+          className="group flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0FF] rounded-xl"
+        >
+          <span
+            className={`text-2xl md:text-3xl px-3.5 py-1.5 rounded-xl font-bold border transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 ${
+              darkMode
+                ? "bg-[#A5A0FF]/15 border-[#A5A0FF]/30 text-teal-400 shadow-lg shadow-[#A5A0FF]/10"
+                : "bg-[#A5A0FF]/15 border-[#A5A0FF]/30 text-teal-600"
+            }`}
+          >
             Im
           </span>
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="hover:text-[#A5A0FF] transition"
-            >
-              {link.name}
-            </a>
-          ))}
+        <div
+          className={`hidden md:flex items-center gap-1 p-1.5 rounded-full border text-sm font-medium ${
+            darkMode
+              ? "bg-white/[0.04] border-white/10"
+              : "bg-gray-100/80 border-gray-200/80"
+          }`}
+        >
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative px-4 py-1.5 rounded-full transition-all duration-200 ${
+                  isActive
+                    ? "bg-[#A5A0FF] text-[#101116] font-semibold shadow-sm shadow-[#A5A0FF]/30"
+                    : darkMode
+                      ? "text-gray-300 hover:text-white hover:bg-[#A5A0FF]/15"
+                      : "text-gray-600 hover:text-gray-900 hover:bg-white hover:shadow-sm"
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
         </div>
 
         {/* Right Side Buttons */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
 
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`p-2.5 rounded-full transition-all duration-300 hover:scale-110 ${
+            title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            className={`p-2.5 rounded-full border transition-all duration-300 hover:scale-105 hover:rotate-12 active:scale-95 cursor-pointer ${
               darkMode
-                ? "bg-white/10 text-yellow-400"
-                : "bg-gray-100 text-indigo-600"
+                ? "bg-white/[0.06] border-white/10 text-yellow-400 hover:bg-white/10 hover:border-yellow-400/40"
+                : "bg-gray-100 border-gray-200 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-300"
             }`}
           >
             {darkMode ? (
@@ -78,8 +117,10 @@ function Navbar({ darkMode, toggleTheme }) {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
-            className={`md:hidden p-2 rounded-lg transition ${
-              darkMode ? "hover:bg-white/10" : "hover:bg-gray-100"
+            className={`md:hidden p-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+              darkMode
+                ? "border-white/10 hover:bg-white/10"
+                : "border-gray-200 hover:bg-gray-100"
             }`}
           >
             {menuOpen ? (
@@ -104,20 +145,32 @@ function Navbar({ darkMode, toggleTheme }) {
 
       {/* Mobile Navigation Menu */}
       {menuOpen && (
-        <div className={`md:hidden mt-5 pt-4 border-t ${
-          darkMode ? "border-white/10" : "border-gray-200"
-        }`}>
-          <div className="flex flex-col gap-4 text-sm font-medium">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="hover:text-[#A5A0FF] transition"
-              >
-                {link.name}
-              </a>
-            ))}
+        <div
+          className={`md:hidden mt-4 pt-4 border-t animate-fade-slide-up ${
+            darkMode ? "border-white/10" : "border-gray-200"
+          }`}
+        >
+          <div className="flex flex-col gap-1.5 text-sm font-medium">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`px-3.5 py-2.5 rounded-xl transition ${
+                    isActive
+                      ? "bg-[#A5A0FF] text-[#101116] font-semibold"
+                      : darkMode
+                        ? "text-gray-200 hover:bg-[#A5A0FF]/15 hover:text-[#A5A0FF]"
+                        : "text-gray-700 hover:bg-indigo-50 hover:text-indigo-700"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </div>
         </div>
       )}
