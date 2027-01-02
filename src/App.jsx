@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import heroImg from './assets/hero.png'
 import './App.css'
 import Navbar from './Components/Navbar.jsx'
+import AmbientBackground from './Components/AmbientBackground.jsx'
+import CommandPalette from './Components/CommandPalette.jsx'
 import {
   FaGithub,
   FaLinkedin,
@@ -20,7 +22,8 @@ import {
   FaTimes,
   FaUser,
   FaCommentDots,
-  FaArrowUp
+  FaArrowUp,
+  FaRocket
 } from 'react-icons/fa'
 import { VscVscode } from "react-icons/vsc";
 import {
@@ -37,6 +40,12 @@ import {
 const CONTACT_EMAIL = "mondalimtiyaz125@gmail.com";
 const CURRENT_YEAR = new Date().getFullYear();
 const SECTION_IDS = ["home", "skills", "projects", "education", "contact"];
+const HERO_ROLES = [
+  "Frontend Developer",
+  "React.js Developer",
+  "UI Crafter",
+  "CSE Student"
+];
 
 const SKILL_GROUPS = [
   {
@@ -200,6 +209,18 @@ function App() {
 
   // Education interactive focus state
   const [activeEducationId, setActiveEducationId] = useState("btech");
+  const [educationVisible, setEducationVisible] = useState(false);
+
+  // Ambient background, command palette, toast & interactive events state
+  const [particlesEnabled, setParticlesEnabled] = useState(true);
+  const [burstSignal, setBurstSignal] = useState(0);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
+  const [resumeFeedback, setResumeFeedback] = useState(false);
+  const resumeTimerRef = useRef(null);
+  const [magneticOffsets, setMagneticOffsets] = useState({});
+  const [typedRole, setTypedRole] = useState(HERO_ROLES[0]);
 
   // Contact form state
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -209,9 +230,133 @@ function App() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [focusedField, setFocusedField] = useState(null);
 
-  const toggleTheme = () => {
-    setDarkMode((prevMode) => !prevMode);
+  const showToast = useCallback((message, tone = "accent") => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast({ id: Date.now(), message, tone });
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 2600);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setDarkMode((prevMode) => {
+      const nextMode = !prevMode;
+      showToast(nextMode ? "Switched to Dark Mode" : "Switched to Light Mode");
+      return nextMode;
+    });
+  }, [showToast]);
+
+  const toggleParticles = useCallback(() => {
+    setParticlesEnabled((prev) => {
+      const next = !prev;
+      showToast(next ? "Starfield resumed" : "Starfield paused");
+      return next;
+    });
+  }, [showToast]);
+
+  const triggerBurst = useCallback(() => {
+    if (!particlesEnabled) {
+      setParticlesEnabled(true);
+    }
+    setBurstSignal((prev) => prev + 1);
+    showToast("Warp jump triggered");
+  }, [particlesEnabled, showToast]);
+
+  const navigateToSection = useCallback((sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
+
+  const handleMagneticMove = (e, key, strength = 0.24) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const y = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    setMagneticOffsets((prev) => ({ ...prev, [key]: { x, y } }));
   };
+
+  const handleMagneticLeave = (key) => {
+    setMagneticOffsets((prev) => ({ ...prev, [key]: { x: 0, y: 0 } }));
+  };
+
+  const getMagneticStyle = (key) => {
+    const offset = magneticOffsets[key];
+    if (!offset || (offset.x === 0 && offset.y === 0)) return undefined;
+    return {
+      transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`
+    };
+  };
+
+  const triggerResumeDownload = useCallback(() => {
+    const link = document.createElement("a");
+    link.href = "/imtiyazmondalresume.pdf";
+    link.download = "imtiyazmondalresume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setResumeFeedback(true);
+    showToast("Downloading resume PDF...", "success");
+    if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = window.setTimeout(() => setResumeFeedback(false), 2400);
+  }, [showToast]);
+
+  // Smooth Hero role typing / cycling effect
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      return;
+    }
+
+    let roleIdx = 0;
+    let charIdx = HERO_ROLES[0].length;
+    let isDeleting = false;
+    let timeoutId = null;
+
+    const tick = () => {
+      const current = HERO_ROLES[roleIdx];
+
+      if (!isDeleting) {
+        if (charIdx < current.length) {
+          charIdx += 1;
+          setTypedRole(current.slice(0, charIdx));
+          timeoutId = window.setTimeout(tick, 68);
+        } else {
+          isDeleting = true;
+          timeoutId = window.setTimeout(tick, 1900);
+        }
+      } else if (charIdx > 0) {
+        charIdx -= 1;
+        setTypedRole(current.slice(0, charIdx));
+        timeoutId = window.setTimeout(tick, 38);
+      } else {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % HERO_ROLES.length;
+        timeoutId = window.setTimeout(tick, 320);
+      }
+    };
+
+    timeoutId = window.setTimeout(() => {
+      isDeleting = true;
+      tick();
+    }, 2400);
+
+    return () => {
+      if (timeoutId) window.clearTimeout(timeoutId);
+    };
+  }, []);
 
   // Scroll progress & Back-to-Top visibility event
   useEffect(() => {
@@ -256,6 +401,9 @@ function App() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            if (entry.target.id === "education") {
+              setEducationVisible(true);
+            }
             observer.unobserve(entry.target);
           }
         });
@@ -519,10 +667,11 @@ function App() {
     }
   };
 
-  const handleCopyEmail = async () => {
+  const handleCopyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
       setEmailCopied(true);
+      showToast("Email copied to clipboard!", "success");
       setTimeout(() => setEmailCopied(false), 2000);
     } catch {
       const textArea = document.createElement("textarea");
@@ -532,9 +681,61 @@ function App() {
       document.execCommand("copy");
       document.body.removeChild(textArea);
       setEmailCopied(true);
+      showToast("Email copied to clipboard!", "success");
       setTimeout(() => setEmailCopied(false), 2000);
     }
-  };
+  }, [showToast]);
+
+  // Global keyboard shortcut events (Ctrl/Cmd+K, 1-5, T, P, B, Escape)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const target = e.target;
+      const isTyping =
+        target instanceof Element &&
+        Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if (e.key === "Escape") {
+        if (paletteOpen) {
+          setPaletteOpen(false);
+        } else if (selectedSkill) {
+          setSelectedSkill(null);
+        }
+        return;
+      }
+
+      if (isTyping || e.ctrlKey || e.metaKey || e.altKey || paletteOpen) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === "t") {
+        e.preventDefault();
+        toggleTheme();
+      } else if (key === "p") {
+        e.preventDefault();
+        toggleParticles();
+      } else if (key === "b") {
+        e.preventDefault();
+        triggerBurst();
+      } else if (["1", "2", "3", "4", "5"].includes(key)) {
+        const index = Number(key) - 1;
+        const targetId = SECTION_IDS[index];
+        if (targetId) {
+          e.preventDefault();
+          navigateToSection(targetId);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [paletteOpen, selectedSkill, toggleTheme, toggleParticles, triggerBurst, navigateToSection]);
 
   const resetContactForm = () => {
     setFormData({ name: "", email: "", message: "" });
@@ -560,8 +761,8 @@ function App() {
     <div
       className={`min-h-screen transition-colors duration-500 overflow-x-clip ${
         darkMode
-          ? "bg-[#101116] text-white"
-          : "bg-[#f5f5f9] text-gray-900"
+          ? "bg-[#040507] text-white"
+          : "bg-[#eaecf4] text-gray-900"
       }`}
     >
       <Navbar
@@ -569,51 +770,20 @@ function App() {
         toggleTheme={toggleTheme}
         activeSection={activeSection}
         scrollProgress={scrollProgress}
+        onOpenPalette={() => setPaletteOpen(true)}
       />
 
       <main className="min-h-screen relative">
 
-        {/* Subtle architectural dot-grid texture & ambient background accents */}
-        <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-          <div
-            className={`absolute inset-0 opacity-65 ${
-              darkMode ? "bg-dot-grid-dark" : "bg-dot-grid-light"
-            }`}
-            style={{
-              maskImage: "radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%)",
-              WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%)"
-            }}
-          />
-          <div
-            className={`absolute -top-32 -left-32 w-[28rem] h-[28rem] rounded-full blur-3xl ${
-              darkMode ? "bg-[#A5A0FF]/[0.09]" : "bg-[#A5A0FF]/[0.16]"
-            }`}
-          />
-          <div
-            className={`absolute top-1/3 -right-32 w-[26rem] h-[26rem] rounded-full blur-3xl ${
-              darkMode ? "bg-cyan-500/[0.06]" : "bg-cyan-400/[0.12]"
-            }`}
-          />
-          <div
-            className={`absolute bottom-0 left-1/4 w-[24rem] h-[24rem] rounded-full blur-3xl ${
-              darkMode ? "bg-indigo-500/[0.06]" : "bg-indigo-400/[0.10]"
-            }`}
-          />
-
-          {/* Smooth cursor-following ambient page spotlight aura */}
-          {cursorEnabled && (
-            <div
-              ref={cursorAuraRef}
-              className="fixed top-0 left-0 w-[440px] h-[440px] rounded-full transition-opacity duration-500"
-              style={{
-                opacity: cursorVisible ? 1 : 0,
-                background: darkMode
-                  ? "radial-gradient(circle, rgba(165, 160, 255, 0.13) 0%, rgba(34, 211, 238, 0.05) 38%, transparent 72%)"
-                  : "radial-gradient(circle, rgba(99, 102, 241, 0.11) 0%, rgba(6, 182, 212, 0.05) 38%, transparent 72%)"
-              }}
-            />
-          )}
-        </div>
+        {/* Multi-layered interactive ambient background (mesh gradient, aurora orbs, grid, constellation canvas & sparks) */}
+        <AmbientBackground
+          darkMode={darkMode}
+          particlesEnabled={particlesEnabled}
+          burstSignal={burstSignal}
+          cursorAuraRef={cursorAuraRef}
+          cursorEnabled={cursorEnabled}
+          cursorVisible={cursorVisible}
+        />
 
         {/*-------------------------- Hero Section -----------------------------*/}
         <section
@@ -642,8 +812,12 @@ function App() {
               </span>
             </h1>
 
-            <h2 className="text-2xl md:text-3xl font-semibold text-[#A5A0FF]">
-              Frontend Developer
+            <h2 className="text-2xl md:text-3xl font-semibold text-[#A5A0FF] min-h-[2.25rem] flex items-center">
+              <span>{typedRole}</span>
+              <span
+                aria-hidden="true"
+                className="animate-caret inline-block w-[3px] h-7 md:h-8 ml-1 rounded-full bg-cyan-400"
+              />
             </h2>
 
             <p className={`${subtleText} text-base md:text-lg leading-relaxed max-w-xl`}>
@@ -658,9 +832,19 @@ function App() {
               <a
                 href="/imtiyazmondalresume.pdf"
                 download
-                className="btn-shine px-6 py-3 rounded-xl bg-[#A5A0FF] text-[#101116] font-semibold hover:bg-[#9189f5] shadow-lg shadow-[#A5A0FF]/25 hover:shadow-[#A5A0FF]/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
+                onClick={() => {
+                  setResumeFeedback(true);
+                  showToast("Downloading resume PDF...", "success");
+                  if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current);
+                  resumeTimerRef.current = window.setTimeout(() => setResumeFeedback(false), 2400);
+                }}
+                onMouseMove={(e) => handleMagneticMove(e, "resume", 0.18)}
+                onMouseLeave={() => handleMagneticLeave("resume")}
+                style={getMagneticStyle("resume")}
+                className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#A5A0FF] to-indigo-400 text-[#101116] font-semibold hover:from-[#958fff] hover:to-indigo-300 shadow-lg shadow-[#A5A0FF]/25 hover:shadow-[#A5A0FF]/45 transition-all duration-200"
               >
-                Download My Resume
+                {resumeFeedback && <FaCheck className="text-sm animate-gentle-pop" />}
+                <span>{resumeFeedback ? "Downloading..." : "Download My Resume"}</span>
               </a>
 
               {/* GitHub Button */}
@@ -668,8 +852,11 @@ function App() {
                 href="https://github.com/ImtiyazMondal"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center justify-center w-12 h-12 rounded-xl border border-[#A5A0FF]/60 text-[#A5A0FF] hover:bg-[#A5A0FF] hover:text-[#101116] hover:-translate-y-1 hover:rotate-3 active:translate-y-0 transition-all duration-300 ${
-                  darkMode ? "bg-[#A5A0FF]/5" : "bg-white shadow-sm"
+                onMouseMove={(e) => handleMagneticMove(e, "hero-gh", 0.28)}
+                onMouseLeave={() => handleMagneticLeave("hero-gh")}
+                style={getMagneticStyle("hero-gh")}
+                className={`flex items-center justify-center w-12 h-12 rounded-xl border border-[#A5A0FF]/60 text-[#A5A0FF] hover:bg-[#A5A0FF] hover:text-[#101116] transition-all duration-200 ${
+                  darkMode ? "bg-[#A5A0FF]/8 backdrop-blur-sm" : "bg-white/85 backdrop-blur-sm shadow-sm"
                 }`}
                 aria-label="GitHub"
               >
@@ -681,13 +868,34 @@ function App() {
                 href="https://www.linkedin.com/in/imtiyaz07"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center justify-center w-12 h-12 rounded-xl border border-[#A5A0FF]/60 text-[#A5A0FF] hover:bg-[#A5A0FF] hover:text-[#101116] hover:-translate-y-1 hover:-rotate-3 active:translate-y-0 transition-all duration-300 ${
-                  darkMode ? "bg-[#A5A0FF]/5" : "bg-white shadow-sm"
+                onMouseMove={(e) => handleMagneticMove(e, "hero-li", 0.28)}
+                onMouseLeave={() => handleMagneticLeave("hero-li")}
+                style={getMagneticStyle("hero-li")}
+                className={`flex items-center justify-center w-12 h-12 rounded-xl border border-[#A5A0FF]/60 text-[#A5A0FF] hover:bg-[#A5A0FF] hover:text-[#101116] transition-all duration-200 ${
+                  darkMode ? "bg-[#A5A0FF]/8 backdrop-blur-sm" : "bg-white/85 backdrop-blur-sm shadow-sm"
                 }`}
                 aria-label="LinkedIn"
               >
                 <FaLinkedin size={22} />
               </a>
+
+              {/* Subtle Warp Jump Effect Button */}
+              <button
+                type="button"
+                onClick={triggerBurst}
+                title="Trigger warp jump (B)"
+                aria-label="Trigger warp jump"
+                onMouseMove={(e) => handleMagneticMove(e, "hero-spark", 0.28)}
+                onMouseLeave={() => handleMagneticLeave("hero-spark")}
+                style={getMagneticStyle("hero-spark")}
+                className={`flex items-center justify-center w-12 h-12 rounded-xl border transition-all duration-200 cursor-pointer ${
+                  darkMode
+                    ? "border-white/15 bg-white/[0.04] text-slate-300 hover:bg-white/12 hover:text-white hover:border-[#A5A0FF]/50"
+                    : "border-slate-300 bg-white/85 text-slate-700 hover:bg-slate-800 hover:text-white shadow-sm"
+                }`}
+              >
+                <FaRocket size={16} />
+              </button>
 
             </div>
 
@@ -1023,7 +1231,7 @@ function App() {
         <section
           id="projects"
           className={`reveal-section relative z-10 py-20 px-6 ${
-            darkMode ? "bg-[#101116]/60 text-white" : "bg-white/60 text-gray-900"
+            darkMode ? "text-white" : "text-gray-900"
           }`}
         >
           <div className="max-w-6xl mx-auto">
@@ -1139,7 +1347,7 @@ function App() {
         <section
           id="education"
           className={`reveal-section relative z-10 py-24 px-6 ${
-            darkMode ? "bg-[#101116] text-white" : "bg-[#f5f5f9] text-gray-900"
+            darkMode ? "text-white" : "text-gray-900"
           }`}
         >
           <div className="max-w-5xl mx-auto">
@@ -1307,10 +1515,10 @@ function App() {
                                 }`}
                               >
                                 <div
-                                  className={`h-full rounded-full bg-gradient-to-r from-[#A5A0FF] via-cyan-300 to-[#A5A0FF] transition-all duration-500 ${
+                                  className={`h-full rounded-full bg-gradient-to-r from-[#A5A0FF] via-cyan-300 to-[#A5A0FF] transition-all duration-1000 ease-out ${
                                     isActive ? "progress-shimmer shadow-[0_0_12px_rgba(165,160,255,0.55)]" : ""
                                   }`}
-                                  style={{ width: `${item.progress}%` }}
+                                  style={{ width: educationVisible ? `${item.progress}%` : "0%" }}
                                 />
                               </div>
                             </div>
@@ -1332,7 +1540,7 @@ function App() {
         <section
           id="contact"
           className={`reveal-section relative z-10 py-20 px-6 ${
-            darkMode ? "bg-[#101116] text-white" : "bg-[#f5f5f9] text-gray-900"
+            darkMode ? "text-white" : "text-gray-900"
           }`}
         >
           <div className="max-w-5xl mx-auto">
@@ -1698,10 +1906,10 @@ function App() {
 
       {/* Footer */}
       <footer
-        className={`relative z-10 overflow-hidden px-6 pt-14 pb-10 ${
+        className={`relative z-10 overflow-hidden px-6 pt-14 pb-10 backdrop-blur-xl ${
           darkMode
-            ? "bg-[#0d0e14] text-gray-400"
-            : "bg-white text-gray-600"
+            ? "bg-[#030407]/75 text-gray-400"
+            : "bg-[#e9ebf3]/75 text-gray-700"
         }`}
       >
         {/* Top gradient hairline border */}
@@ -1845,6 +2053,9 @@ function App() {
       <button
         type="button"
         onClick={scrollToTop}
+        onMouseMove={(e) => handleMagneticMove(e, "back-to-top", 0.25)}
+        onMouseLeave={() => handleMagneticLeave("back-to-top")}
+        style={getMagneticStyle("back-to-top")}
         aria-label="Back to top"
         title="Back to top"
         className={`group fixed bottom-6 right-6 z-50 w-13 h-13 rounded-full flex items-center justify-center backdrop-blur-xl border shadow-xl transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0FF] ${
@@ -1950,6 +2161,43 @@ function App() {
                 : "0 0 8px rgba(99, 102, 241, 0.55)"
             }}
           />
+        </div>
+      )}
+
+      {/* Quick Command Palette (Ctrl+K / Cmd+K) */}
+      {paletteOpen && (
+        <CommandPalette
+          isOpen
+          onClose={() => setPaletteOpen(false)}
+          darkMode={darkMode}
+          particlesEnabled={particlesEnabled}
+          onNavigate={navigateToSection}
+          onToggleTheme={toggleTheme}
+          onCopyEmail={handleCopyEmail}
+          onDownloadResume={triggerResumeDownload}
+          onToggleParticles={toggleParticles}
+          onTriggerBurst={triggerBurst}
+        />
+      )}
+
+      {/* Interactive Event Toast Notification */}
+      {toast && (
+        <div
+          key={toast.id}
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-6 left-6 z-[80] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border backdrop-blur-xl shadow-2xl text-sm font-medium animate-toast-in ${
+            darkMode
+              ? "bg-[#07080d]/95 border-white/15 text-slate-100 shadow-black/70"
+              : "bg-white/95 border-slate-300 text-slate-900 shadow-slate-300/60"
+          }`}
+        >
+          <span
+            className={`w-2 h-2 rounded-full shrink-0 ${
+              toast.tone === "success" ? "bg-emerald-400" : "bg-[#A5A0FF]"
+            }`}
+          />
+          <span>{toast.message}</span>
         </div>
       )}
 

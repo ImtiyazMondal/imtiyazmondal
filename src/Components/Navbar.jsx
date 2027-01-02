@@ -1,6 +1,12 @@
 import React, { useState } from 'react'
 
-function Navbar({ darkMode, toggleTheme, activeSection = "home", scrollProgress = 0 }) {
+function Navbar({
+  darkMode,
+  toggleTheme,
+  activeSection = "home",
+  scrollProgress = 0,
+  onOpenPalette = () => {}
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = [
@@ -18,11 +24,11 @@ function Navbar({ darkMode, toggleTheme, activeSection = "home", scrollProgress 
       className={`sticky top-0 z-50 w-full px-6 md:px-12 py-4 border-b backdrop-blur-xl transition-all duration-300 ${
         darkMode
           ? isScrolled
-            ? "bg-[#101116]/90 border-white/15 text-white shadow-lg shadow-black/25"
-            : "bg-[#101116]/75 border-white/10 text-white"
+            ? "bg-[#040508]/88 border-white/10 text-white shadow-lg shadow-black/50"
+            : "bg-[#040508]/55 border-white/[0.06] text-white"
           : isScrolled
-            ? "bg-white/90 border-gray-200 text-gray-900 shadow-md shadow-gray-200/60"
-            : "bg-white/75 border-gray-200/70 text-gray-900 shadow-sm shadow-gray-200/30"
+            ? "bg-white/82 border-slate-300/70 text-gray-900 shadow-md shadow-slate-300/35"
+            : "bg-white/55 border-slate-300/45 text-gray-900 shadow-sm shadow-slate-200/25"
       }`}
     >
       {/* Top Scroll Progress Line */}
@@ -82,6 +88,36 @@ function Navbar({ darkMode, toggleTheme, activeSection = "home", scrollProgress 
 
         {/* Right Side Buttons */}
         <div className="flex items-center gap-2.5">
+
+          {/* Quick Command Palette Trigger */}
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Open quick actions menu"
+            title="Quick actions (Ctrl+K)"
+            className={`inline-flex items-center gap-2 px-3 py-2 rounded-full border text-xs font-medium transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
+              darkMode
+                ? "bg-white/[0.06] border-white/10 text-gray-300 hover:text-white hover:bg-[#A5A0FF]/15 hover:border-[#A5A0FF]/40"
+                : "bg-gray-100/90 border-gray-200 text-gray-600 hover:text-indigo-700 hover:bg-indigo-50 hover:border-indigo-300"
+            }`}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+              viewBox="0 0 24 24" strokeWidth={2}
+              stroke="currentColor" className="w-4 h-4">
+              <path strokeLinecap="round" strokeLinejoin="round"
+                d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+            </svg>
+            <span className="hidden sm:inline">Quick</span>
+            <kbd
+              className={`hidden lg:inline text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                darkMode
+                  ? "bg-white/[0.06] border-white/15 text-gray-400"
+                  : "bg-white border-gray-200 text-gray-500"
+              }`}
+            >
+              Ctrl K
+            </kbd>
+          </button>
 
           {/* Theme Toggle */}
           <button
